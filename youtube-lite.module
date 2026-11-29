@@ -1,0 +1,10 @@
+#!name=YouTube去广告·轻量版
+#!desc=只去首页/推荐列表的广告（app2smile 脚本，纯本地处理，无第三方中转）。片头贴片广告去不掉。增强版在部分线路上会让油管打不开，故弃用。
+#!author=app2smile（整合 by Muse）
+#!homepage=https://github.com/app2smile/rules
+
+[Script]
+youtube-proto = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next),requires-body=1,binary-body-mode=1,max-size=2097152,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/youtube.js
+
+[MITM]
+hostname = %APPEND% youtubei.googleapis.com
