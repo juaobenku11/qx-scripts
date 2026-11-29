@@ -347,6 +347,24 @@ rules:
   - DOMAIN-SUFFIX,perplexity.ai,AI服务
   - DOMAIN-SUFFIX,grok.com,AI服务
   - DOMAIN-SUFFIX,x.ai,AI服务
+  # 网络修正：银行/支付/微信强制直连（防风控、防弹验证码），排在所有拦截规则之前
+  - DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+  - DOMAIN-SUFFIX,abchina.com,DIRECT
+  - DOMAIN-SUFFIX,boc.cn,DIRECT
+  - DOMAIN-SUFFIX,ccb.com,DIRECT
+  - DOMAIN-SUFFIX,cmbchina.com,DIRECT
+  - DOMAIN-SUFFIX,psbc.com,DIRECT
+  - DOMAIN-SUFFIX,bankcomm.com,DIRECT
+  - DOMAIN-SUFFIX,unionpay.com,DIRECT
+  - DOMAIN-SUFFIX,unionpayintl.com,DIRECT
+  - DOMAIN-SUFFIX,tenpay.com,DIRECT
+  - DOMAIN-SUFFIX,wechatpay.cn,DIRECT
+  - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+  - DOMAIN-SUFFIX,wechat.com,DIRECT
+  - DOMAIN-SUFFIX,wx.qq.com,DIRECT
+  - DOMAIN-SUFFIX,res.wx.qq.com,DIRECT
+  - DOMAIN-SUFFIX,mp.weixin.qq.com,DIRECT
+  - DOMAIN-SUFFIX,servicewechat.com,DIRECT
   # 广告拦截：商家常用域名先放行（防误伤淘宝/支付跳转），再拦广告
   - DOMAIN-SUFFIX,taobao.com,国内服务
   - DOMAIN-SUFFIX,tmall.com,国内服务
@@ -416,3 +434,14 @@ dns:
     - id6.me
     - +.msftconnecttest.com
     - +.msftncsi.com
+    - '*.icbc.com.cn'
+    - '*.abchina.com'
+    - '*.boc.cn'
+    - '*.ccb.com'
+    - '*.cmbchina.com'
+    - '*.psbc.com'
+    - '*.bankcomm.com'
+    - '*.unionpay.com'
+    - '*.tenpay.com'
+    - '*.weixin.qq.com'
+    - '*.alipay.com'
