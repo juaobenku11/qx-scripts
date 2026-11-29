@@ -1,0 +1,687 @@
+# ============================================================
+# 完整配置（Stash / Clash 通用）：edgetunnel 20 节点 + 全套分组规则
+# 含：AI自动组、Muse 规则、DNS 加强版（国内外分流解析）
+# 在 Stash 配置中心「添加配置」粘贴本文件链接即可直接使用
+# ============================================================
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 24
+tcp-concurrent: true
+profile:
+  store-selected: true
+sniffer:
+  enable: true
+  sniff:
+    TLS:
+      ports:
+        - 443
+        - 8443
+    HTTP:
+      ports:
+        - 80
+        - 8080-8880
+proxy-groups:
+  - name: 全球加速
+    type: select
+    proxies:
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 韩国节点
+      - 狮城节点
+      - 美国节点
+      - 全部节点
+  - name: AI服务
+    type: select
+    proxies:
+      - AI自动
+      - 美国节点
+      - 全球加速
+      - 全部节点
+  - name: 推特服务
+    type: select
+    proxies:
+      - 美国节点
+      - 日本节点
+      - 全球加速
+      - 全部节点
+  - name: 油管视频
+    type: select
+    proxies:
+      - 日本节点
+      - 美国节点
+      - 香港节点
+      - 台湾节点
+      - 全球加速
+      - 全部节点
+  - name: 苹果服务
+    type: select
+    proxies:
+      - DIRECT
+      - 全球加速
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 韩国节点
+      - 狮城节点
+      - 美国节点
+      - 全部节点
+  - name: 国际媒体
+    type: select
+    proxies:
+      - 全球加速
+      - 香港节点
+      - 台湾节点
+      - 日本节点
+      - 韩国节点
+      - 狮城节点
+      - 美国节点
+      - 全部节点
+  - name: 港台番剧
+    type: select
+    proxies:
+      - 香港节点
+      - 台湾节点
+      - DIRECT
+      - 全球加速
+      - 全部节点
+  - name: 电报代理
+    type: select
+    proxies:
+      - 狮城节点
+      - 香港节点
+      - 日本节点
+      - 全部节点
+      - DIRECT
+  - name: 黑白名单
+    type: select
+    proxies:
+      - 全球加速
+      - DIRECT
+  - name: 特殊节点
+    type: select
+    proxies:
+      - 全球加速
+      - 全部节点
+      - DIRECT
+  - name: 全部节点
+    type: select
+    include-all: true
+    exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
+    include-all-proxies: true
+  - name: 香港节点
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: "香港|Hong Kong|\U0001F1ED\U0001F1F0|HKG|\\bHK\\b"
+    exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
+    include-all-proxies: true
+  - name: 台湾节点
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: "台湾|台灣|Taiwan|\U0001F1F9\U0001F1FC|\\bTW\\b|\\bTPE\\b"
+    exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
+    include-all-proxies: true
+  - name: 日本节点
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: "日本|Japan|\U0001F1EF\U0001F1F5|\\bJP\\b|东京|東京|大阪|\\bNRT\\b|\\bHND\\b|^JP( \\d+)?$"
+    exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
+    include-all-proxies: true
+  - name: 韩国节点
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: "韩国|韓國|Korea|\U0001F1F0\U0001F1F7|\\bKR\\b|\\bICN\\b"
+    exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
+    include-all-proxies: true
+  - name: 狮城节点
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: "新加坡|狮城|獅城|Singapore|\U0001F1F8\U0001F1EC|\\bSG\\b|\\bSIN\\b|^SG( \\d+)?$"
+    exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
+    include-all-proxies: true
+  - name: 美国节点
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: "美国|美國|United States|\U0001F1FA\U0001F1F8|\\bUS\\b|\\bUSA\\b|洛杉矶|洛杉磯|纽约|紐約|西雅图|西雅圖|芝加哥|达拉斯|達拉斯|圣何塞|聖何塞|硅谷|旧金山|舊金山|迈阿密|邁阿密|休斯顿|休斯頓|^US( \\d+)?$"
+    exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
+    include-all-proxies: true
+  - name: AI自动
+    type: url-test
+    url: https://chatgpt.com/cdn-cgi/trace
+    expected-status: 200
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: "美国|美國|United States|日本|Japan|新加坡|狮城|獅城|Singapore|\U0001F1FA\U0001F1F8|\U0001F1EF\U0001F1F5|\U0001F1F8\U0001F1EC|\\bUS\\b|\\bJP\\b|\\bSG\\b|^US( \\d+)?$|^JP( \\d+)?$|^SG( \\d+)?$"
+    exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
+    include-all-proxies: true
+rule-providers:
+  Direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Direct/Direct.yaml
+    path: ./ruleset/Direct.yaml
+    interval: 86400
+  AdvertisingLite:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AdvertisingLite/AdvertisingLite.yaml
+    path: ./ruleset/AdvertisingLite.yaml
+    interval: 86400
+  Hijacking:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hijacking/Hijacking.yaml
+    path: ./ruleset/Hijacking.yaml
+    interval: 86400
+  BlockHttpDNS:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BlockHttpDNS/BlockHttpDNS.yaml
+    path: ./ruleset/BlockHttpDNS.yaml
+    interval: 86400
+  OpenAI:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
+    path: ./ruleset/OpenAI.yaml
+    interval: 86400
+  Claude:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml
+    path: ./ruleset/Claude.yaml
+    interval: 86400
+  Gemini:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.yaml
+    path: ./ruleset/Gemini.yaml
+    interval: 86400
+  Copilot:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.yaml
+    path: ./ruleset/Copilot.yaml
+    interval: 86400
+  Twitter:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.yaml
+    path: ./ruleset/Twitter.yaml
+    interval: 86400
+  TikTok:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.yaml
+    path: ./ruleset/TikTok.yaml
+    interval: 86400
+  Duolingo:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Duolingo/Duolingo.yaml
+    path: ./ruleset/Duolingo.yaml
+    interval: 86400
+  GitHub:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml
+    path: ./ruleset/GitHub.yaml
+    interval: 86400
+  Google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml
+    path: ./ruleset/Google.yaml
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml
+    path: ./ruleset/YouTube.yaml
+    interval: 86400
+  GoogleVoice:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleVoice/GoogleVoice.yaml
+    path: ./ruleset/GoogleVoice.yaml
+    interval: 86400
+  Telegram:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml
+    path: ./ruleset/Telegram.yaml
+    interval: 86400
+  GlobalMedia:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GlobalMedia/GlobalMedia.yaml
+    path: ./ruleset/GlobalMedia.yaml
+    interval: 86400
+  ChinaMedia:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMedia/ChinaMedia.yaml
+    path: ./ruleset/ChinaMedia.yaml
+    interval: 86400
+  Proxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Proxy/Proxy.yaml
+    path: ./ruleset/Proxy.yaml
+    interval: 86400
+  Apple:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml
+    path: ./ruleset/Apple.yaml
+    interval: 86400
+  China:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China.yaml
+    path: ./ruleset/China.yaml
+    interval: 86400
+  WeChat:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.yaml
+    path: ./ruleset/WeChat.yaml
+    interval: 86400
+rules:
+  - RULE-SET,Direct,DIRECT
+  - RULE-SET,AdvertisingLite,REJECT
+  - RULE-SET,Hijacking,REJECT
+  - RULE-SET,BlockHttpDNS,REJECT
+  - DOMAIN-SUFFIX,muse.ai,AI服务
+  - DOMAIN-SUFFIX,meta.ai,AI服务
+  - DOMAIN-SUFFIX,perplexity.ai,AI服务
+  - DOMAIN-SUFFIX,grok.com,AI服务
+  - DOMAIN-SUFFIX,x.ai,AI服务
+  - RULE-SET,OpenAI,AI服务
+  - RULE-SET,Claude,AI服务
+  - RULE-SET,Gemini,AI服务
+  - RULE-SET,Copilot,AI服务
+  - RULE-SET,Twitter,推特服务
+  - RULE-SET,TikTok,美国节点
+  - RULE-SET,Duolingo,全球加速
+  - RULE-SET,GitHub,全球加速
+  - RULE-SET,Google,全球加速
+  - RULE-SET,YouTube,油管视频
+  - RULE-SET,GoogleVoice,美国节点
+  - RULE-SET,Telegram,电报代理
+  - RULE-SET,GlobalMedia,国际媒体
+  - RULE-SET,ChinaMedia,港台番剧
+  - RULE-SET,Proxy,全球加速
+  - RULE-SET,Apple,苹果服务
+  - RULE-SET,China,DIRECT
+  - RULE-SET,WeChat,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
+  - MATCH,黑白名单
+proxies:
+  - name: US
+    server: cloudflare.182682.xyz
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: JP
+    server: cloudflare.182682.xyz
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+  - name: JP 2
+    server: 104.26.7.7
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: SG
+    server: cf.090227.xyz
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+  - name: SG 2
+    server: 103.31.4.96
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: SG 3
+    server: 103.31.4.128
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+  - name: SG 4
+    server: 103.31.4.232
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: US 2
+    server: my.vultr.com
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+  - name: US 3
+    server: alternativeto.net
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: US 4
+    server: www.loc.gov
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+  - name: US 5
+    server: 162.159.198.1
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: US 6
+    server: us.cf.zhetengsha.eu.org
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+  - name: US 7
+    server: us.ipdb.rr.nu
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: SG 5
+    server: 104.18.43.42
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+  - name: SG 6
+    server: 104.18.35.109
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: SG 7
+    server: 104.18.33.203
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+  - name: SG 8
+    server: 172.64.158.95
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: JP 3
+    server: 172.64.229.160
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+  - name: JP 4
+    server: 172.64.229.65
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewang.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewang.pages.dev
+  - name: JP 5
+    server: 172.64.229.223
+    port: 443
+    type: vless
+    uuid: 08c26aae-e2bc-4616-87c7-bb82600b3ceb
+    tls: true
+    skip-cert-verify: false
+    servername: shijiewng.ccwu.cc
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shijiewng.ccwu.cc
+
+dns:
+  enable: true
+  ipv6: false
+  respect-rules: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  direct-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  nameserver-policy:
+    "geosite:cn,private":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+    "geosite:geolocation-!cn":
+      - https://1.1.1.1/dns-query
+      - https://8.8.8.8/dns-query
+  fake-ip-filter:
+    - '*.lan'
+    - +.local
+    - '*.cmpassport.com'
+    - '*.jegotrip.com.cn'
+    - '*.icitymobile.mobi'
+    - id6.me
+    - +.msftconnecttest.com
+    - +.msftncsi.com
+find-process-mode: off
