@@ -1,0 +1,8 @@
+#!name=隐私检测
+#!desc=手动版：点运行出完整报告（出口IP/类型/DNS解析器/泄露结论）。巡检版：每6小时自动查 DNS 泄露与直连泄露，状态变化才通知。WebRTC 泄露需浏览器打开 ipleak.net 自测，模块查不了。
+#!author=Muse
+#!homepage=https://github.com/juaobenku11/qx-scripts
+
+[Script]
+隐私巡检 = type=cron, cronexp="30 */6 * * *", script-path=https://cdn.jsdelivr.net/gh/juaobenku11/qx-scripts@main/privacy-check.js, argument={"mode":"cron"}, timeout=60, wake-system=1
+隐私检测 = type=generic, script-path=https://cdn.jsdelivr.net/gh/juaobenku11/qx-scripts@main/privacy-check.js, argument={"mode":"manual"}, timeout=60
