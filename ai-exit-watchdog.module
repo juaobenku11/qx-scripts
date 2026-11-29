@@ -1,0 +1,7 @@
+#!name=AI出口看门狗
+#!desc=每2小时检查 AI 出口 IP，IP 变化或连续无响应时通知（Stash 版）
+#!author=Muse
+#!homepage=https://github.com/juaobenku11/qx-scripts
+
+[Script]
+AI出口看门狗 = type=cron, cronexp="15 */2 * * *", script-path=https://raw.githubusercontent.com/juaobenku11/qx-scripts/main/ai-exit-watchdog-stash.js, timeout=60, wake-system=1
