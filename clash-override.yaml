@@ -25,6 +25,7 @@ proxy-groups:
       - 韩国节点
       - 狮城节点
       - 美国节点
+      - 优选节点
       - 全部节点
   - name: AI服务
     type: select
@@ -47,6 +48,7 @@ proxy-groups:
       - 美国节点
       - 香港节点
       - 台湾节点
+      - 优选节点
       - 全球加速
       - 全部节点
   - name: 苹果服务
@@ -60,6 +62,7 @@ proxy-groups:
       - 韩国节点
       - 狮城节点
       - 美国节点
+      - 优选节点
       - 全部节点
   - name: 国际媒体
     type: select
@@ -71,6 +74,7 @@ proxy-groups:
       - 韩国节点
       - 狮城节点
       - 美国节点
+      - 优选节点
       - 全部节点
   - name: 港台番剧
     type: select
@@ -166,6 +170,18 @@ proxy-groups:
     tolerance: 50
     include-all: true
     filter: "美国|美國|United States|日本|Japan|新加坡|狮城|獅城|Singapore|\U0001F1FA\U0001F1F8|\U0001F1EF\U0001F1F5|\U0001F1F8\U0001F1EC|\\bUS\\b|\\bJP\\b|\\bSG\\b|^US( \\d+)?$|^JP( \\d+)?$|^SG( \\d+)?$"
+    exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
+    include-all-proxies: true
+  # Cloudflare 优选节点（edgetunnel 自定义优选展开的节点，名字带「优选」，
+  # 如 CFYes优选/VPS789优选/vvHan优选/联通优选；anycast 无固定地区，
+  # 单独成组自动测速，不混进地区组以免出口地区对不上）
+  - name: 优选节点
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: "优选"
     exclude-filter: 剩余|到期|流量|重置|套餐|官网|说明|过期|更新订阅
     include-all-proxies: true
 rule-providers:
